@@ -1,0 +1,1735 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "sDwMCeVVEi5Q",
+        "outputId": "16b62028-c837-4aeb-a3aa-05adf5ce5637"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "7500\n"
+          ]
+        }
+      ],
+      "source": [
+        "\n",
+        "def calculator(a, b):\n",
+        "    return a + b\n",
+        "\n",
+        "result = calculator(5000, 2500)\n",
+        "print(result)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(classify_request(\"What is 150 multiplied by 8?\"))"
+      ],
+      "metadata": {
+        "id": "c3RyYQZr_DZr"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(calculator(1000, 500))\n",
+        "print(calculator(12000, 3500))\n",
+        "print(calculator(250, 750))"
+      ],
+      "metadata": {
+        "id": "WXDOgoK6FoBQ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def calculator(a, b, operation):\n",
+        "    if operation == \"add\":\n",
+        "        return a + b\n",
+        "    elif operation == \"subtract\":\n",
+        "        return a - b\n",
+        "    elif operation == \"multiply\":\n",
+        "        return a * b\n",
+        "    elif operation == \"divide\":\n",
+        "        if b == 0:\n",
+        "            return \"Error: Cannot divide by zero\"\n",
+        "        return a / b\n",
+        "    else:\n",
+        "        return \"Error: Unknown operation\"\n",
+        "\n",
+        "print(calculator(5000, 2500, \"add\"))\n",
+        "print(calculator(5000, 2500, \"subtract\"))\n",
+        "print(calculator(5000, 2500, \"multiply\"))\n",
+        "print(calculator(5000, 2500, \"divide\"))"
+      ],
+      "metadata": {
+        "id": "6PkXbiGPF_kQ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(calculator(100, 0, \"divide\"))\n",
+        "print(calculator(100, 20, \"power\"))"
+      ],
+      "metadata": {
+        "id": "-SVoXl3BGXi5"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def calculator_tool(a, b, operation):\n",
+        "    \"\"\"A calculator tool for basic maths.\"\"\"\n",
+        "    if operation == \"add\":\n",
+        "        return a + b\n",
+        "    elif operation == \"subtract\":\n",
+        "        return a - b\n",
+        "    elif operation == \"multiply\":\n",
+        "        return a * b\n",
+        "    elif operation == \"divide\":\n",
+        "        if b == 0:\n",
+        "            return \"Error: Cannot divide by zero\"\n",
+        "        return a / b\n",
+        "    else:\n",
+        "        return \"Error: Unknown operation\"\n",
+        "\n",
+        "\n",
+        "print(calculator_tool(2500, 1500, \"add\"))"
+      ],
+      "metadata": {
+        "id": "4Wp8cJwjG0nj"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "def handle_request(a, b, operation):\n",
+        "    result = calculator_tool(a, b, operation)\n",
+        "    return f\"The answer is: {result}\"\n",
+        "\n",
+        "\n",
+        "print(handle_request(5000, 2500, \"add\"))\n",
+        "print(handle_request(5000, 2500, \"subtract\"))\n",
+        "print(handle_request(100, 0, \"divide\"))"
+      ],
+      "metadata": {
+        "id": "64h1ZNYXHKLV"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "import json\n",
+        "from google.colab import userdata\n",
+        "from google import genai\n",
+        "\n",
+        "api_key = userdata.get(\"GEMINI_API_KEY\")\n",
+        "client = genai.Client(api_key=api_key)\n",
+        "\n",
+        "print(\"Gemini client is ready!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "7RkYl3nTI0hM",
+        "outputId": "10fd473c-8659-40ac-a32a-3977feef4722"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Gemini client is ready!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=\"You are my AI assistant. Explain what a calculator tool does in one simple sentence.\"\n",
+        ")\n",
+        "\n",
+        "print(response.output_text)"
+      ],
+      "metadata": {
+        "id": "pn6rUHHsJIR_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "prompt = \"\"\"\n",
+        "You are a helpful maths assistant.\n",
+        "You have access to a calculator tool that can add,\n",
+        "subtract, multiply, and divide two numbers.\n",
+        "\n",
+        "User request: What is 5000 plus 2500?\n",
+        "\n",
+        "Explain which calculation is needed and what\n",
+        "arguments the calculator should receive.\n",
+        "\"\"\"\n",
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=prompt\n",
+        ")\n",
+        "\n",
+        "print(response.output_text)"
+      ],
+      "metadata": {
+        "id": "1VClnzbUJyWL"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def run_agent(a, b, operation):\n",
+        "    print(f\"AI request: calculate {a} {operation} {b}\")\n",
+        "\n",
+        "    result = calculator_tool(a, b, operation)\n",
+        "\n",
+        "    print(f\"Tool result: {result}\")\n",
+        "    return result\n",
+        "\n",
+        "\n",
+        "answer = run_agent(5000, 2500, \"add\")\n",
+        "print(f\"Final answer: {answer}\")"
+      ],
+      "metadata": {
+        "id": "0tVfht-2KFlh"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import json\n",
+        "\n",
+        "prompt = \"\"\"\n",
+        "A user asks: What is 12000 minus 3500?\n",
+        "\n",
+        "Choose the correct calculator operation.\n",
+        "Return ONLY a JSON object in this format:\n",
+        "{\"a\": 12000, \"b\": 3500, \"operation\": \"subtract\"}\n",
+        "\"\"\"\n",
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=prompt\n",
+        ")\n",
+        "\n",
+        "print(response.output_text)"
+      ],
+      "metadata": {
+        "id": "8EQ5CVqcKeQt"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "import json\n",
+        "\n",
+        "prompt = \"\"\"\n",
+        "A user asks: What is 12000 minus 3500?\n",
+        "\n",
+        "Return ONLY a JSON object with these fields:\n",
+        "{\"a\": 12000, \"b\": 3500, \"operation\": \"subtract\"}\n",
+        "\"\"\"\n",
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=prompt\n",
+        ")\n",
+        "\n",
+        "decision = json.loads(response.output_text)\n",
+        "\n",
+        "a = decision[\"a\"]\n",
+        "b = decision[\"b\"]\n",
+        "operation = decision[\"operation\"]\n",
+        "\n",
+        "answer = calculator_tool(a, b, operation)\n",
+        "\n",
+        "print(\"Gemini's decision:\", decision)\n",
+        "print(\"Calculator result:\", answer)"
+      ],
+      "metadata": {
+        "id": "cVZ6sHymKx6K"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "prompt = \"\"\"\n",
+        "A user asks: What is 250 multiplied by 40?\n",
+        "\n",
+        "Return ONLY a JSON object in this format:\n",
+        "{\"a\": 250, \"b\": 40, \"operation\": \"multiply\"}\n",
+        "\"\"\"\n",
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=prompt\n",
+        ")\n",
+        "\n",
+        "decision = json.loads(response.output_text)\n",
+        "\n",
+        "answer = calculator_tool(\n",
+        "    decision[\"a\"],\n",
+        "    decision[\"b\"],\n",
+        "    decision[\"operation\"]\n",
+        ")\n",
+        "\n",
+        "print(\"Gemini's decision:\", decision)\n",
+        "print(\"Calculator result:\", answer)"
+      ],
+      "metadata": {
+        "id": "Se8I1ctgLcn8"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def ask_math_agent(question):\n",
+        "    prompt = f\"\"\"\n",
+        "    Read this maths request:\n",
+        "    {question}\n",
+        "\n",
+        "    Choose the calculator operation and numbers.\n",
+        "    Return ONLY a JSON object in this format:\n",
+        "    {{\"a\": 10, \"b\": 5, \"operation\": \"add\"}}\n",
+        "\n",
+        "    Allowed operations: add, subtract, multiply, divide.\n",
+        "    \"\"\"\n",
+        "\n",
+        "    response = client.interactions.create(\n",
+        "        model=\"gemini-3.5-flash-lite\",\n",
+        "        input=prompt\n",
+        "    )\n",
+        "\n",
+        "    decision = json.loads(response.output_text)\n",
+        "\n",
+        "    answer = calculator_tool(\n",
+        "        decision[\"a\"],\n",
+        "        decision[\"b\"],\n",
+        "        decision[\"operation\"]\n",
+        "    )\n",
+        "\n",
+        "    print(\"Question:\", question)\n",
+        "    print(\"Gemini's decision:\", decision)\n",
+        "    print(\"Calculator result:\", answer)\n",
+        "\n",
+        "\n",
+        "ask_math_agent(\"What is 9000 divided by 30?\")"
+      ],
+      "metadata": {
+        "id": "YHkdOudELtp4"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def safe_calculator_tool(a, b, operation):\n",
+        "    allowed_operations = [\"add\", \"subtract\", \"multiply\", \"divide\"]\n",
+        "\n",
+        "    if operation not in allowed_operations:\n",
+        "        return \"Error: Operation not allowed\"\n",
+        "\n",
+        "    if not isinstance(a, (int, float)) or isinstance(a, bool):\n",
+        "        return \"Error: First number must be numeric\"\n",
+        "\n",
+        "    if not isinstance(b, (int, float)) or isinstance(b, bool):\n",
+        "        return \"Error: Second number must be numeric\"\n",
+        "\n",
+        "    if operation == \"divide\" and b == 0:\n",
+        "        return \"Error: Cannot divide by zero\"\n",
+        "\n",
+        "    if operation == \"add\":\n",
+        "        return a + b\n",
+        "    elif operation == \"subtract\":\n",
+        "        return a - b\n",
+        "    elif operation == \"multiply\":\n",
+        "        return a * b\n",
+        "    elif operation == \"divide\":\n",
+        "        return a / b\n",
+        "\n",
+        "\n",
+        "print(safe_calculator_tool(100, 20, \"add\"))\n",
+        "print(safe_calculator_tool(100, 20, \"power\"))\n",
+        "print(safe_calculator_tool(100, 0, \"divide\"))\n",
+        "print(safe_calculator_tool(\"hello\", 20, \"add\"))"
+      ],
+      "metadata": {
+        "id": "ZGLC5N2QMCtE",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "1d7836a0-0b9b-408c-9b59-dd05eea8a69a"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "120\n",
+            "Error: Operation not allowed\n",
+            "Error: Cannot divide by zero\n",
+            "Error: First number must be numeric\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def ask_safe_math_agent(question):\n",
+        "    prompt = f\"\"\"\n",
+        "    Read this maths request:\n",
+        "    {question}\n",
+        "\n",
+        "    Return ONLY a JSON object with:\n",
+        "    a, b, operation\n",
+        "\n",
+        "    Allowed operations: add, subtract, multiply, divide.\n",
+        "    Example:\n",
+        "    {{\"a\": 10, \"b\": 5, \"operation\": \"add\"}}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    response = client.interactions.create(\n",
+        "        model=\"gemini-3.5-flash-lite\",\n",
+        "        input=prompt\n",
+        "    )\n",
+        "\n",
+        "    decision = json.loads(response.output_text)\n",
+        "\n",
+        "    answer = safe_calculator_tool(\n",
+        "        decision.get(\"a\"),\n",
+        "        decision.get(\"b\"),\n",
+        "        decision.get(\"operation\")\n",
+        "    )\n",
+        "\n",
+        "    print(\"Question:\", question)\n",
+        "    print(\"Gemini's decision:\", decision)\n",
+        "    print(\"Safe tool result:\", answer)\n",
+        "\n",
+        "\n",
+        "ask_safe_math_agent(\"What is 7500 minus 1250?\")"
+      ],
+      "metadata": {
+        "id": "T5V5oGsRMgqw",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "443b9c44-7943-4dae-8eee-3a77aa1da02c"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Question: What is 7500 minus 1250?\n",
+            "Gemini's decision: {'a': 7500, 'b': 1250, 'operation': 'subtract'}\n",
+            "Safe tool result: 6250\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(\"ten\", 5, \"add\"))"
+      ],
+      "metadata": {
+        "id": "MoeTBy5EmbNU"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "print(safe_calculator_tool(100, 20, \"power\"))\n",
+        "print(safe_calculator_tool(100, 0, \"divide\"))\n",
+        "print(safe_calculator_tool(\"hello\", 20, \"add\"))"
+      ],
+      "metadata": {
+        "id": "VjaAeZQqM4be",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "outputId": "0372494e-0201-4e48-ef35-f0f8ddce3bd6"
+      },
+      "execution_count": null,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Error: Operation not allowed\n",
+            "Error: Cannot divide by zero\n",
+            "Error: First number must be numeric\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=\"\"\"\n",
+        "    A user says: Hello, how are you?\n",
+        "\n",
+        "    Reply with ONLY this JSON structure:\n",
+        "    {\"type\": \"conversation\", \"message\": \"your friendly reply\"}\n",
+        "    \"\"\"\n",
+        ")\n",
+        "\n",
+        "print(response.output_text)"
+      ],
+      "metadata": {
+        "id": "qD1mg-5lNQ7R"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def classify_request(user_message):\n",
+        "    prompt = f\"\"\"\n",
+        "    Classify the user's message into exactly one category:\n",
+        "    \"math\" or \"conversation\".\n",
+        "\n",
+        "    Return ONLY valid JSON:\n",
+        "    {{\"type\": \"math\"}}\n",
+        "    or\n",
+        "    {{\"type\": \"conversation\"}}\n",
+        "\n",
+        "    User message: {user_message}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    response = client.interactions.create(\n",
+        "        model=\"gemini-3.5-flash-lite\",\n",
+        "        input=prompt\n",
+        "    )\n",
+        "\n",
+        "    return json.loads(response.output_text)\n",
+        "\n",
+        "\n",
+        "print(classify_request(\"What is 5000 plus 2500?\"))\n",
+        "print(classify_request(\"Hello, how are you?\"))"
+      ],
+      "metadata": {
+        "id": "F-Sg_HiQPCL-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def my_first_ai_agent(user_message):\n",
+        "    category = classify_request(user_message)\n",
+        "\n",
+        "    if category.get(\"type\") == \"math\":\n",
+        "        ask_safe_math_agent(user_message)\n",
+        "\n",
+        "    elif category.get(\"type\") == \"conversation\":\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=f\"Reply helpfully and briefly to this message: {user_message}\"\n",
+        "        )\n",
+        "        print(\"Assistant:\", response.output_text)\n",
+        "\n",
+        "    else:\n",
+        "        print(\"Sorry, I couldn't classify that request.\")\n",
+        "\n",
+        "\n",
+        "my_first_ai_agent(\"What is 5000 plus 2500?\")\n",
+        "my_first_ai_agent(\"Hello, how are you?\")"
+      ],
+      "metadata": {
+        "id": "P5Od4BAkPYZx"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Hello, how are you?\")"
+      ],
+      "metadata": {
+        "id": "CE_5599MPv7_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Can you tell me the weather today?\")"
+      ],
+      "metadata": {
+        "id": "wdHwpQGJQVIu"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 2 raised to the power of 8?\")"
+      ],
+      "metadata": {
+        "id": "_IbfVMiyQ05N"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def ask_safe_math_agent(question):\n",
+        "    prompt = f\"\"\"\n",
+        "    Read this maths request:\n",
+        "    {question}\n",
+        "\n",
+        "    Return ONLY a valid JSON object with:\n",
+        "    a, b, operation\n",
+        "\n",
+        "    Allowed operations: add, subtract, multiply, divide.\n",
+        "    If the operation is unsupported, return:\n",
+        "    {{\"error\": \"unsupported_operation\"}}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    try:\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=prompt\n",
+        "        )\n",
+        "\n",
+        "        decision = json.loads(response.output_text)\n",
+        "\n",
+        "        if \"error\" in decision:\n",
+        "            print(\"Sorry, that operation isn't supported yet.\")\n",
+        "            return\n",
+        "\n",
+        "        answer = safe_calculator_tool(\n",
+        "            decision.get(\"a\"),\n",
+        "            decision.get(\"b\"),\n",
+        "            decision.get(\"operation\")\n",
+        "        )\n",
+        "\n",
+        "        print(\"Question:\", question)\n",
+        "        print(\"Safe tool result:\", answer)\n",
+        "\n",
+        "    except (json.JSONDecodeError, TypeError, AttributeError):\n",
+        "        print(\"Sorry, I couldn't understand that maths request. I support addition, subtraction, multiplication, and division.\")"
+      ],
+      "metadata": {
+        "id": "OfC0iAUJROQK"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 2 raised to the power of 8?\")"
+      ],
+      "metadata": {
+        "id": "rgod4sNfRlOq"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 8000 divided by 20?\")"
+      ],
+      "metadata": {
+        "id": "pitOy9U_SOQO"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "user_message = input(\"Ask your AI agent a question: \")\n",
+        "my_first_ai_agent(user_message)\n",
+        "def classify_request(user_message):\n",
+        "    prompt = f\"\"\"\n",
+        "    Classify the user's message into exactly one category:\n",
+        "    \"math\", \"conversation\", or \"unsupported\".\n",
+        "\n",
+        "    - math: basic addition, subtraction, multiplication, or division.\n",
+        "    - conversation: greetings, general chat, or questions answerable\n",
+        "      without needing a live external tool.\n",
+        "    - unsupported: requests requiring live weather, bank access,\n",
+        "      real-time tracking, or other unavailable tools.\n",
+        "\n",
+        "    Return ONLY valid JSON, such as:\n",
+        "    {{\"type\": \"math\"}}\n",
+        "    or {{\"type\": \"conversation\"}}\n",
+        "    or {{\"type\": \"unsupported\"}}\n",
+        "\n",
+        "    User message: {user_message}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    response = client.interactions.create(\n",
+        "        model=\"gemini-3.5-flash-lite\",\n",
+        "        input=prompt\n",
+        "    )\n",
+        "\n",
+        "    return json.loads(response.output_text)"
+      ],
+      "metadata": {
+        "id": "Bnn3uc09S2K0"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(classify_request(\"What is the weather today?\"))"
+      ],
+      "metadata": {
+        "id": "SM-FM0zRWzpS"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def my_first_ai_agent(user_message):\n",
+        "    category = classify_request(user_message)\n",
+        "\n",
+        "    if category.get(\"type\") == \"math\":\n",
+        "        ask_safe_math_agent(user_message)\n",
+        "\n",
+        "    elif category.get(\"type\") == \"conversation\":\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=f\"Reply helpfully and briefly to this message: {user_message}\"\n",
+        "        )\n",
+        "        print(\"Assistant:\", response.output_text)\n",
+        "\n",
+        "    elif category.get(\"type\") == \"unsupported\":\n",
+        "        print(\n",
+        "            \"I can't perform that task yet because \"\n",
+        "            \"I don't have the required tool.\"\n",
+        "        )\n",
+        "\n",
+        "    else:\n",
+        "        print(\"Sorry, I couldn't classify that request.\")"
+      ],
+      "metadata": {
+        "id": "eCxXNNKsXJ1d"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is the weather today?\")"
+      ],
+      "metadata": {
+        "id": "gWj_s64fXPhM"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 250 plus 750?\")"
+      ],
+      "metadata": {
+        "id": "Q3VMTxsZXzXa"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Hello! How are you?\")"
+      ],
+      "metadata": {
+        "id": "kuWoVeXEYXHQ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is the weather today?\")"
+      ],
+      "metadata": {
+        "id": "bxMkQiONYpR5"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def classify_request(user_message):\n",
+        "    prompt = f\"\"\"\n",
+        "    Classify the user's message into exactly one category:\n",
+        "    \"math\", \"conversation\", or \"unsupported\".\n",
+        "\n",
+        "    - math: basic addition, subtraction, multiplication, or division.\n",
+        "    - conversation: greetings and general chat.\n",
+        "    - unsupported: requests needing unavailable tools, such as live\n",
+        "      weather, bank access, or real-time tracking.\n",
+        "\n",
+        "    Return ONLY valid JSON, such as:\n",
+        "    {{\"type\": \"math\"}}\n",
+        "    or {{\"type\": \"conversation\"}}\n",
+        "    or {{\"type\": \"unsupported\"}}\n",
+        "\n",
+        "    User message: {user_message}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    try:\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=prompt\n",
+        "        )\n",
+        "\n",
+        "        decision = json.loads(response.output_text)\n",
+        "\n",
+        "        allowed_types = [\"math\", \"conversation\", \"unsupported\"]\n",
+        "\n",
+        "        if not isinstance(decision, dict):\n",
+        "            return {\"type\": \"unsupported\"}\n",
+        "\n",
+        "        if decision.get(\"type\") not in allowed_types:\n",
+        "            return {\"type\": \"unsupported\"}\n",
+        "\n",
+        "        return decision\n",
+        "\n",
+        "    except (json.JSONDecodeError, TypeError, AttributeError):\n",
+        "        return {\"type\": \"unsupported\"}"
+      ],
+      "metadata": {
+        "id": "2irlML8kZSa_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "print(classify_request(\"What is the weather today?\"))\n",
+        "print(classify_request(\"Hello!\"))\n",
+        "print(classify_request(\"What is 10 plus 5?\"))"
+      ],
+      "metadata": {
+        "id": "cKR5DUd2ZYJW"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "my_first_ai_agent(\"What is 10 plus 5?\")\n",
+        "my_first_ai_agent(\"Hello!\")\n",
+        "my_first_ai_agent(\"What is the weather today?\")"
+      ],
+      "metadata": {
+        "id": "p5wED15_Zr_t"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=\"\"\"\n",
+        "    Return ONLY this JSON object:\n",
+        "    {\"a\": 10, \"b\": 5, \"operation\": \"add\"}\n",
+        "    \"\"\"\n",
+        ")\n",
+        "\n",
+        "print(repr(response.output_text))"
+      ],
+      "metadata": {
+        "id": "-lM1JdPGaqoI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "question = \"What is 10 plus 5?\"\n",
+        "\n",
+        "prompt = f\"\"\"\n",
+        "Read this maths request:\n",
+        "{question}\n",
+        "\n",
+        "Return ONLY a valid JSON object with:\n",
+        "a, b, operation\n",
+        "\n",
+        "Allowed operations: add, subtract, multiply, divide.\n",
+        "If the operation is unsupported, return:\n",
+        "{{\"error\": \"unsupported_operation\"}}\n",
+        "\"\"\"\n",
+        "\n",
+        "response = client.interactions.create(\n",
+        "    model=\"gemini-3.5-flash-lite\",\n",
+        "    input=prompt\n",
+        ")\n",
+        "\n",
+        "print(repr(response.output_text))"
+      ],
+      "metadata": {
+        "id": "r32iZNVEbVOy"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "decision = json.loads(response.output_text)\n",
+        "\n",
+        "print(\"Parsed decision:\", decision)\n",
+        "\n",
+        "answer = safe_calculator_tool(\n",
+        "    decision.get(\"a\"),\n",
+        "    decision.get(\"b\"),\n",
+        "    decision.get(\"operation\")\n",
+        ")\n",
+        "\n",
+        "print(\"Calculator result:\", answer)"
+      ],
+      "metadata": {
+        "id": "RwOGN--Xbq9h"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ask_safe_math_agent(\"What is 10 plus 5?\")"
+      ],
+      "metadata": {
+        "id": "awKkd30eb68X"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "try:\n",
+        "    response = client.interactions.create(\n",
+        "        model=\"gemini-3.5-flash-lite\",\n",
+        "        input=\"Reply with exactly the word OK.\"\n",
+        "    )\n",
+        "    print(\"API test passed:\", response.output_text)\n",
+        "\n",
+        "except Exception as e:\n",
+        "    print(\"API test failed:\", type(e).__name__)"
+      ],
+      "metadata": {
+        "id": "OTH_Ky5ecHVj"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def classify_request(user_message):\n",
+        "    prompt = f\"\"\"\n",
+        "    Classify the user's message into exactly one category:\n",
+        "    \"math\", \"conversation\", or \"unsupported\".\n",
+        "\n",
+        "    - math: basic addition, subtraction, multiplication, or division.\n",
+        "    - conversation: greetings and general chat.\n",
+        "    - unsupported: requests needing unavailable tools, such as live\n",
+        "      weather, bank access, or real-time tracking.\n",
+        "\n",
+        "    Return ONLY valid JSON:\n",
+        "    {{\"type\": \"math\"}}\n",
+        "    or {{\"type\": \"conversation\"}}\n",
+        "    or {{\"type\": \"unsupported\"}}\n",
+        "\n",
+        "    User message: {user_message}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    try:\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=prompt\n",
+        "        )\n",
+        "\n",
+        "        decision = json.loads(response.output_text)\n",
+        "\n",
+        "        allowed_types = [\"math\", \"conversation\", \"unsupported\"]\n",
+        "\n",
+        "        if not isinstance(decision, dict):\n",
+        "            return {\"type\": \"unsupported\"}\n",
+        "\n",
+        "        if decision.get(\"type\") not in allowed_types:\n",
+        "            return {\"type\": \"unsupported\"}\n",
+        "\n",
+        "        return decision\n",
+        "    except (json.JSONDecodeError, TypeError):\n",
+        "        return {\"type\": \"unsupported\"}\n",
+        "\n",
+        "    except Exception as e:\n",
+        "        print(\"Classifier error:\", type(e).__name__)\n",
+        "        return {\"type\": \"error\"}"
+      ],
+      "metadata": {
+        "id": "xotA5crMcZcq"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(classify_request(\"What is 10 plus 5?\"))"
+      ],
+      "metadata": {
+        "id": "qlwczRyJchtL"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def my_first_ai_agent(user_message):\n",
+        "    if not user_message or not user_message.strip():\n",
+        "        print(\"Please enter a message.\")\n",
+        "        return\n",
+        "\n",
+        "    category = classify_request(user_message)\n",
+        "\n",
+        "    if category.get(\"type\") == \"error\":\n",
+        "        print(\n",
+        "            \"Sorry, I couldn't reach the AI service. \"\n",
+        "            \"Please try again in a moment.\"\n",
+        "        )\n",
+        "\n",
+        "    elif category.get(\"type\") == \"math\":\n",
+        "        ask_safe_math_agent(user_message)\n",
+        "\n",
+        "    elif category.get(\"type\") == \"conversation\":\n",
+        "        try:\n",
+        "            response = client.interactions.create(\n",
+        "                model=\"gemini-3.5-flash-lite\",\n",
+        "                input=f\"Reply helpfully and briefly to this message: {user_message}\"\n",
+        "            )\n",
+        "            print(\"Assistant:\", response.output_text)\n",
+        "\n",
+        "        except Exception as e:\n",
+        "            print(\"Conversation error:\", type(e).__name__)\n",
+        "            print(\"Sorry, I couldn't generate a reply just now.\")\n",
+        "\n",
+        "    elif category.get(\"type\") == \"unsupported\":\n",
+        "        print(\n",
+        "            \"I can't perform that task yet because \"\n",
+        "            \"I don't have the required tool.\"\n",
+        "        )\n",
+        "\n",
+        "    else:\n",
+        "        print(\"Sorry, I couldn't classify that request.\")"
+      ],
+      "metadata": {
+        "id": "4pEwB6uXcyT9"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 10 plus 5?\")"
+      ],
+      "metadata": {
+        "id": "j7FXCLNedq2f"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "my_first_ai_agent(\"What is 250 plus 750?\")\n",
+        "my_first_ai_agent(\"Hello!\")\n",
+        "my_first_ai_agent(\"What is the weather today?\")"
+      ],
+      "metadata": {
+        "id": "o6BU_BqDd8Mz"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "def ask_safe_math_agent(question):\n",
+        "    prompt = f\"\"\"\n",
+        "    Read this maths request:\n",
+        "    {question}\n",
+        "\n",
+        "    Return ONLY a valid JSON object with:\n",
+        "    a, b, operation\n",
+        "\n",
+        "    Allowed operations: add, subtract, multiply, divide.\n",
+        "    If the operation is unsupported, return:\n",
+        "    {{\"error\": \"unsupported_operation\"}}\n",
+        "    \"\"\"\n",
+        "\n",
+        "    try:\n",
+        "        response = client.interactions.create(\n",
+        "            model=\"gemini-3.5-flash-lite\",\n",
+        "            input=prompt\n",
+        "        )\n",
+        "\n",
+        "        decision = json.loads(response.output_text)\n",
+        "\n",
+        "        if not isinstance(decision, dict):\n",
+        "            print(\"Sorry, I couldn't safely understand the AI response.\")\n",
+        "            return\n",
+        "\n",
+        "        if \"error\" in decision:\n",
+        "            print(\"Sorry, that operation isn't supported yet.\")\n",
+        "            return\n",
+        "\n",
+        "        answer = safe_calculator_tool(\n",
+        "            decision.get(\"a\"),\n",
+        "            decision.get(\"b\"),\n",
+        "            decision.get(\"operation\")\n",
+        "        )\n",
+        "\n",
+        "        print(\"Question:\", question)\n",
+        "        print(\"Safe tool result:\", answer)\n",
+        "\n",
+        "    except (json.JSONDecodeError, TypeError, AttributeError):\n",
+        "        print(\"Sorry, I couldn't safely understand the AI response.\")\n",
+        "\n",
+        "    except Exception as e:\n",
+        "        print(\"Maths service error:\", type(e).__name__)\n",
+        "        print(\"Sorry, I couldn't process that calculation just now.\")"
+      ],
+      "metadata": {
+        "id": "dWOAdgSBeMql"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ask_safe_math_agent(\"What is 8000 divided by 20?\")"
+      ],
+      "metadata": {
+        "id": "ov_VY3w4eTFr"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 8000 divided by 0?\")"
+      ],
+      "metadata": {
+        "id": "PjGCXkNeezRK"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is the weather in Osogbo today?\")"
+      ],
+      "metadata": {
+        "id": "Rqb10zIRfByh"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 10 raised to the power of 3?\")"
+      ],
+      "metadata": {
+        "id": "jwbgRhgifPC_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Hello! How are you?\")"
+      ],
+      "metadata": {
+        "id": "ytEEZES4fr37"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 10 raised to the power of 3?\")"
+      ],
+      "metadata": {
+        "id": "kZPgtSQIhgCa",
+        "collapsed": true
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(\"ten\", 5, \"add\"))"
+      ],
+      "metadata": {
+        "id": "E6gSqu79jhq-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(\"ten\", 5, \"add\"))"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "-XtpNq9EjXXI"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(10, 5, \"power\"))"
+      ],
+      "metadata": {
+        "id": "_x24YN2BmuH_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(10, 0, \"divide\"))"
+      ],
+      "metadata": {
+        "id": "2ZpyJh1Cm5gN"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(25, 5, \"multiply\"))"
+      ],
+      "metadata": {
+        "id": "-ILTUN05nFiA"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "N1HsUniCn_7-"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "yRC3yKjc0I4L"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(25, 5, \"multiply\"))"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "tqvsWQhV1OGb"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(safe_calculator_tool(25, 5, \"multiply\"))"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "Y6br7Z1s16__"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ask_safe_math_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "id": "vEJtABno2SgP"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "id": "ETlsR59A2ip0"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(classify_request(\"What is 150 multiplied by 8?\"))"
+      ],
+      "metadata": {
+        "id": "9-RHB1z02unc"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Hello!\")"
+      ],
+      "metadata": {
+        "id": "7S1NYxLT22VP"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "ask_safe_math_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "id": "puCZ_e-L3F5i"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "id": "y5XeRTzs3VHS"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 multiplied by 8?\")"
+      ],
+      "metadata": {
+        "id": "BnCPuLPA3j_M"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 150 divided by 0?\")"
+      ],
+      "metadata": {
+        "id": "ixawJidw3tD8"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Book a hotel for me in Osogbo\")"
+      ],
+      "metadata": {
+        "id": "eZdUMnqb377L"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 10 to the power of 3?\")"
+      ],
+      "metadata": {
+        "id": "Z04nLGX94FAC"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"Hello, what can you help me with?\")"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "EPuI1--k4S6u"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"\")"
+      ],
+      "metadata": {
+        "id": "kvOjQQ7W6Qv2"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"     \")"
+      ],
+      "metadata": {
+        "collapsed": true,
+        "id": "VLzIGtBu6cz_"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"     \")"
+      ],
+      "metadata": {
+        "id": "XkQ3vVys7k15"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 25 multiplied by 4?\")"
+      ],
+      "metadata": {
+        "id": "7siH1n6d7tCK"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "safe_calculator_tool(\"hello\", 4, \"multiply\")"
+      ],
+      "metadata": {
+        "id": "4ezPB-uC77MF"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "safe_calculator_tool(10, \"hello\", \"multiply\")"
+      ],
+      "metadata": {
+        "id": "pTDy39_T8NjH"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "safe_calculator_tool(True, 5, \"add\")"
+      ],
+      "metadata": {
+        "id": "xoG5zb0-8UOq"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "safe_calculator_tool(10, False, \"multiply\")"
+      ],
+      "metadata": {
+        "id": "J2WzRvQW8dUp"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "safe_calculator_tool(50, 18, \"subtract\")"
+      ],
+      "metadata": {
+        "id": "BINX_flh8src"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "original_client = client\n",
+        "client = None\n",
+        "\n",
+        "print(classify_request(\"What is 5000 plus 2500?\"))\n",
+        "\n",
+        "client = original_client"
+      ],
+      "metadata": {
+        "id": "N19ZStF7AneY"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "print(classify_request(\"What is 5000 plus 2500?\"))"
+      ],
+      "metadata": {
+        "id": "tj28Rq-W__3N"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "from google.colab import userdata\n",
+        "from google import genai\n",
+        "\n",
+        "client = genai.Client(api_key=userdata.get(\"GEMINI_API_KEY\"))\n",
+        "print(\"Gemini client restored!\")"
+      ],
+      "metadata": {
+        "id": "3ee0TC7mA3RQ"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "original_client = client\n",
+        "client = None\n",
+        "\n",
+        "try:\n",
+        "    print(classify_request(\"What is 5000 plus 2500?\"))\n",
+        "finally:\n",
+        "    client = original_client"
+      ],
+      "metadata": {
+        "id": "i4mUZ3ePDNUx"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "original_client = client\n",
+        "client = None\n",
+        "\n",
+        "try:\n",
+        "    my_first_ai_agent(\"What is 5000 plus 2500?\")\n",
+        "finally:\n",
+        "    client = original_client"
+      ],
+      "metadata": {
+        "id": "xsSqV9NbDZBO"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 5000 plus 2500?\")"
+      ],
+      "metadata": {
+        "id": "XtFaS_X8D1rw"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "\n",
+        "from google.colab import userdata\n",
+        "from google import genai\n",
+        "\n",
+        "client = genai.Client(api_key=userdata.get(\"GEMINI_API_KEY\"))\n",
+        "print(\"Gemini client restored!\")"
+      ],
+      "metadata": {
+        "id": "9TFiXipMD_S4"
+      },
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "my_first_ai_agent(\"What is 5000 plus 2500?\")"
+      ],
+      "metadata": {
+        "id": "W6sq8iz2EGi7"
+      },
+      "execution_count": null,
+      "outputs": []
+    }
+  ]
+}
